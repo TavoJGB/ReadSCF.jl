@@ -1,0 +1,10 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.1"
+manifest_format = "2.0"
+project_hash = "7f075218edb94bcf4872c1a88fd885ff89862894"
+
+[[deps.ReadSCF]]
+path = "."
+uuid = "fa43fd8b-9510-4878-8193-fe4fdf5024ed"
+version = "1.0.0-DEV"
