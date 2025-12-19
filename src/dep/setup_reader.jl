@@ -12,9 +12,16 @@ function postprocess(df::DataFrame, vars::DataFrame)
     ids = [:year; :hid; :imputation]
     
     # Adjustments and additional variables
-    select!(df, unique([string.(ids); vars.varname]))
-    df[!, :imputation] = mod.(df.imputation, 10)
-    scf_tenure!(df)
+    select!(df, unique([string.(ids); vars.varname]))   # Keep only selected variables
+    df[!, :imputation] = mod.(df.imputation, 10)        # Fix imputation coding
+    scf_tenure!(df)                                     # Tenure variable
+    df[!,:age] = map(x -> something(tryparse(Int, string(x)), missing), df.age)  # Age as integer
+    # - Remove Missing type from columns that no longer have missing values
+    for col in names(df)
+        if !any(ismissing, df[!, col])
+            df[!, col] = disallowmissing(df[!, col])
+        end
+    end
 
     # Sorting
     sort!(df, ids)
