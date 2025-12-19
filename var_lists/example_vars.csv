@@ -1,0 +1,17 @@
+varname,varkey,firsttime,lasttime
+
+# Household characteristics
+hid,xx1,1989,1989
+hid,yy1,1990,2099
+imputation,x1,1989,1989
+imputation,y1,1990,2099
+age,x8022,1989,2099
+c_wgt,wgt,1989,2099
+h_size,x101,1989,2099
+
+# Monetary
+income,income,1989,2099
+wealth,networth,1989,2099
+
+# Homeownership
+pr_tenure,x701,1989,2099
