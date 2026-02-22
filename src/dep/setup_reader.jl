@@ -35,7 +35,7 @@ end
 
 
 # Read SCF
-read_scf(datadir::String, identifier_ranges; delim=",", kwargs...) = read_simple_database(
+read_scf(datadir::String, identifier_ranges; delim=",", kwargs...) = read_database(
     datadir, identifier_ranges, get_household_id_var; filefinder, postprocess,
     delim, makeunique=true, kwargs...
 )
