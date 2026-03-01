@@ -1,11 +1,3 @@
-function preprocess(ivars, hvars)
-    # Flag auxiliary variables
-    ivars.type .= "User"
-    # hvars.type .= "User"
-    # Return updated lists
-    return ivars, hvars
-end
-
 function postprocess(df::DataFrame, vars::DataFrame)
     
     # Auxiliary
@@ -37,5 +29,5 @@ end
 # Read SCF
 read_scf(datadir::String, identifier_ranges; delim=",", kwargs...) = read_database(
     datadir, identifier_ranges, get_household_id_var; filefinder, postprocess,
-    delim, makeunique=true, kwargs...
+    delim, makeunique=true, variable_mapper=DataReader.get_time_filtered_variables, kwargs...
 )
