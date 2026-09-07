@@ -2,7 +2,7 @@ using ReadSCF
 
 # Preliminaries
 identifier_ranges = (:year => 1989:3:2022,)
-datadir = joinpath(pwd(), "..", "..", "IWD_GFC", "HousingEmpirics", "data", "scf")
+datadir = joinpath(pwd(), "..", "..", "..", "Datos", "SCF")
 
 # Read SCF data
 scf_hh = read_scf(
